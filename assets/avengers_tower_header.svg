@@ -1,0 +1,518 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="100%" height="100%">
+  <defs>
+    <!-- Dark Sky & Atmosphere Gradients -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#040711" />
+      <stop offset="35%" stop-color="#080e1e" />
+      <stop offset="70%" stop-color="#0e172a" />
+      <stop offset="100%" stop-color="#0d1117" />
+    </linearGradient>
+
+    <linearGradient id="towerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#141d2e" />
+      <stop offset="40%" stop-color="#1e293b" />
+      <stop offset="75%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#0a0f1d" />
+    </linearGradient>
+
+    <linearGradient id="towerGlassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.4" />
+    </linearGradient>
+
+    <linearGradient id="padGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="50%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Glowing Filters -->
+    <filter id="cyanGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intenseCyanGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="14" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="repulsorGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.1   0 0 0 0 0.9   0 0 0 0 1  0 0 0 1 0" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="exhaustGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#00f0ff" />
+      <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="hudLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    /* Sky & Ambient Animations */
+    .star { animation: twinkle 3s ease-in-out infinite; }
+    .star-1 { animation-delay: 0.3s; }
+    .star-2 { animation-delay: 0.9s; }
+    .star-3 { animation-delay: 1.7s; }
+    .star-4 { animation-delay: 2.4s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Avengers "A" Logo Pulse */
+    .avengers-logo {
+      animation: aPulse 4s ease-in-out infinite;
+      transform-origin: 865px 95px;
+    }
+    @keyframes aPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px #00f0ff) drop-shadow(0 0 14px rgba(0,240,255,0.6));
+        opacity: 0.92;
+      }
+      50% {
+        filter: drop-shadow(0 0 12px #38bdf8) drop-shadow(0 0 28px rgba(0,240,255,0.9));
+        opacity: 1;
+      }
+    }
+
+    /* Landing Pad Runway Beacon Lights */
+    .beacon { animation: beaconBlink 1.4s infinite; }
+    .b1 { animation-delay: 0s; }
+    .b2 { animation-delay: 0.35s; }
+    .b3 { animation-delay: 0.7s; }
+    .b4 { animation-delay: 1.05s; }
+
+    @keyframes beaconBlink {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 1; filter: drop-shadow(0 0 5px #00f0ff); }
+    }
+
+    /* Iron Man Flight & Landing Cycle (8s seamless loop) */
+    .ironman-flight-group {
+      animation: ironmanMission 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ironmanMission {
+      /* 0s: Spawn off-screen top-left, banking high */
+      0% {
+        transform: translate(-100px, 40px) scale(0.5) rotate(22deg);
+        opacity: 0;
+      }
+      3% {
+        opacity: 1;
+      }
+      /* 25%: Supersonic arc through upper sky, cutting across skyline */
+      25% {
+        transform: translate(420px, 65px) scale(0.7) rotate(15deg);
+        opacity: 1;
+      }
+      /* 45%: Decelerates heavily above tower, repulsors tilting down */
+      45% {
+        transform: translate(690px, 110px) scale(0.88) rotate(-5deg);
+        opacity: 1;
+      }
+      /* 55%: Vertical descent hover over Stark landing pad */
+      55% {
+        transform: translate(715px, 185px) scale(0.95) rotate(0deg);
+        opacity: 1;
+      }
+      /* 60%: TOUCHDOWN ON LANDING PAD! Iconic 3-point pose */
+      60% {
+        transform: translate(715px, 198px) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      /* 75%: Standing vigilant on pad, eyes & arc reactor flaring */
+      75% {
+        transform: translate(715px, 198px) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      /* 82%: Thrust ignition prep */
+      82% {
+        transform: translate(715px, 195px) scale(1) rotate(-8deg);
+        opacity: 1;
+      }
+      /* 90%: Mach launch straight up into the stratosphere! */
+      90% {
+        transform: translate(720px, -90px) scale(0.75) rotate(-25deg);
+        opacity: 1;
+      }
+      93% {
+        opacity: 0;
+      }
+      100% {
+        transform: translate(-100px, 40px) scale(0.5) rotate(22deg);
+        opacity: 0;
+      }
+    }
+
+    /* Dynamic Jet Flame & Plasma Exhaust scaling */
+    .exhaust-plume {
+      animation: plumeThrottle 8s ease-in-out infinite;
+    }
+    @keyframes plumeThrottle {
+      0% { transform: scaleX(2.8) scaleY(1.5); opacity: 1; }
+      25% { transform: scaleX(2.5) scaleY(1.3); opacity: 1; }
+      45% { transform: scaleX(0.7) scaleY(1); opacity: 0.8; }
+      55% { transform: scaleX(0.4) scaleY(0.7); opacity: 0.6; }
+      60% { transform: scaleX(0.05) scaleY(0.1); opacity: 0; }
+      75% { transform: scaleX(0.05) scaleY(0.1); opacity: 0; }
+      82% { transform: scaleX(0.8) scaleY(1); opacity: 0.9; }
+      88% { transform: scaleX(3.5) scaleY(1.8); opacity: 1; }
+      100% { transform: scaleX(2) scaleY(1); opacity: 0; }
+    }
+
+    /* Landing Pad Shockwave on Touchdown */
+    .touchdown-shockwave {
+      animation: shockwavePulse 8s ease-out infinite;
+      transform-origin: 730px 240px;
+    }
+    @keyframes shockwavePulse {
+      0%, 58% {
+        r: 2;
+        opacity: 0;
+        stroke-width: 1;
+      }
+      60% {
+        r: 10;
+        opacity: 1;
+        stroke: #00f0ff;
+        stroke-width: 3;
+      }
+      67% {
+        r: 45;
+        opacity: 0;
+        stroke-width: 0.5;
+        stroke: #38bdf8;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* HUD Scanning Telemetry Line */
+    .hud-scanner {
+      animation: scanSweep 3.5s linear infinite;
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(120px); opacity: 0.2; }
+      100% { transform: translateY(0); opacity: 0.7; }
+    }
+
+    /* Arc Reactor Power Meter */
+    .power-glow {
+      animation: pwrGlow 2s ease-in-out infinite alternate;
+    }
+    @keyframes pwrGlow {
+      from { stroke: #00f0ff; filter: drop-shadow(0 0 2px #00f0ff); }
+      to { stroke: #38bdf8; filter: drop-shadow(0 0 6px #00f0ff); }
+    }
+  </style>
+
+  <!-- Deep Night Sky Background -->
+  <rect width="1000" height="370" fill="url(#skyGrad)" />
+  <circle cx="820" cy="80" r="140" fill="url(#moonGlow)" />
+
+  <!-- Stars in Night Sky -->
+  <g fill="#ffffff">
+    <circle class="star star-1" cx="60" cy="45" r="1.3" opacity="0.7" />
+    <circle class="star star-2" cx="140" cy="90" r="1" opacity="0.6" />
+    <circle class="star star-3" cx="230" cy="35" r="1.5" opacity="0.9" />
+    <circle class="star star-4" cx="310" cy="80" r="1.1" opacity="0.5" />
+    <circle class="star star-1" cx="390" cy="40" r="1.4" opacity="0.8" />
+    <circle class="star star-3" cx="470" cy="110" r="1" opacity="0.4" />
+    <circle class="star star-2" cx="540" cy="50" r="1.6" opacity="0.8" />
+    <circle class="star star-4" cx="620" cy="95" r="1.2" opacity="0.6" />
+    <circle class="star star-1" cx="710" cy="35" r="1.4" opacity="0.85" />
+    <circle class="star star-2" cx="780" cy="120" r="1" opacity="0.5" />
+    <circle class="star star-3" cx="930" cy="45" r="1.3" opacity="0.75" />
+    <circle class="star star-4" cx="960" cy="90" r="1.5" opacity="0.9" />
+  </g>
+
+  <!-- Distant Background Skyline Silhouettes (Layer 1) -->
+  <g fill="#070c18" opacity="0.65">
+    <rect x="20" y="240" width="35" height="130" />
+    <rect x="65" y="210" width="50" height="160" />
+    <polygon points="90,170 85,210 95,210" />
+    <rect x="125" y="250" width="40" height="120" />
+    <rect x="175" y="225" width="55" height="145" />
+    <rect x="240" y="195" width="45" height="175" />
+    <polygon points="262,150 258,195 267,195" />
+    <rect x="295" y="235" width="60" height="135" />
+    <rect x="365" y="215" width="50" height="155" />
+    <rect x="425" y="245" width="40" height="125" />
+    <rect x="475" y="200" width="65" height="170" />
+    <polygon points="507,160 503,200 512,200" />
+    <rect x="550" y="230" width="50" height="140" />
+    <rect x="610" y="250" width="45" height="120" />
+  </g>
+
+  <!-- Midground Skyline with Lit Cyan/Amber Windows (Layer 2) -->
+  <g fill="#0c1322">
+    <rect x="40" y="260" width="48" height="110" />
+    <rect x="98" y="235" width="62" height="135" />
+    <rect x="170" y="250" width="50" height="120" />
+    <rect x="230" y="220" width="70" height="150" />
+    <rect x="310" y="245" width="45" height="125" />
+    <rect x="365" y="230" width="58" height="140" />
+    <rect x="435" y="260" width="52" height="110" />
+    <rect x="498" y="225" width="65" height="145" />
+    <rect x="575" y="240" width="55" height="130" />
+  </g>
+
+  <!-- Neon Window Lights in NYC Skyline -->
+  <g fill="#00f0ff" opacity="0.6">
+    <rect x="110" y="248" width="4" height="6" rx="1" />
+    <rect x="120" y="248" width="4" height="6" rx="1" />
+    <rect x="135" y="260" width="4" height="6" rx="1" />
+    <rect x="145" y="275" width="4" height="6" rx="1" />
+    <rect x="245" y="232" width="5" height="7" rx="1" />
+    <rect x="260" y="232" width="5" height="7" rx="1" />
+    <rect x="275" y="248" width="5" height="7" rx="1" />
+    <rect x="245" y="265" width="5" height="7" rx="1" />
+    <rect x="280" y="280" width="5" height="7" rx="1" />
+    <rect x="380" y="245" width="4" height="6" rx="1" />
+    <rect x="400" y="260" width="4" height="6" rx="1" />
+    <rect x="515" y="240" width="5" height="7" rx="1" />
+    <rect x="535" y="255" width="5" height="7" rx="1" />
+    <rect x="520" y="275" width="5" height="7" rx="1" />
+  </g>
+  <g fill="#fbbf24" opacity="0.5">
+    <rect x="55" y="275" width="4" height="6" rx="1" />
+    <rect x="110" y="265" width="4" height="6" rx="1" />
+    <rect x="185" y="265" width="4" height="6" rx="1" />
+    <rect x="260" y="248" width="5" height="7" rx="1" />
+    <rect x="325" y="260" width="4" height="6" rx="1" />
+    <rect x="335" y="275" width="4" height="6" rx="1" />
+    <rect x="545" y="240" width="5" height="7" rx="1" />
+    <rect x="585" y="255" width="4" height="6" rx="1" />
+    <rect x="600" y="270" width="4" height="6" rx="1" />
+  </g>
+
+  <!-- ==================== AVENGERS TOWER (STARK TOWER) ==================== -->
+  <g id="avengersTower">
+    <!-- Tower Main Mass & Facade -->
+    <!-- Base Lower Structure -->
+    <path d="M 800,370 L 800,240 L 960,240 L 960,370 Z" fill="url(#towerGrad)" />
+    
+    <!-- Iconic Angled Mid-Tier & Curved Cantilever -->
+    <path d="M 810,240 L 810,140 Q 820,80 870,40 L 950,40 L 960,240 Z" fill="url(#towerGrad)" />
+    
+    <!-- Tower Glass Curtain Facet (Reflective Stark Blue) -->
+    <path d="M 815,235 L 815,145 Q 825,90 872,48 L 910,48 Q 855,100 850,235 Z" fill="url(#towerGlassGrad)" />
+    
+    <!-- Observation Deck Slanted Glass Lounge -->
+    <path d="M 812,130 L 760,150 L 760,165 L 812,150 Z" fill="#0284c7" opacity="0.7" filter="url(#cyanGlow)" />
+    <line x1="760" y1="150" x2="812" y2="130" stroke="#00f0ff" stroke-width="1.5" />
+    
+    <!-- Upper Crown Spire & Antenna Array -->
+    <path d="M 875,40 L 878,8 L 881,40 Z" fill="#64748b" />
+    <circle cx="879.5" cy="8" r="2.5" fill="#ef4444" class="beacon b1" />
+    <line x1="915" y1="40" x2="915" y2="18" stroke="#475569" stroke-width="1.5" />
+    <circle cx="915" cy="18" r="2" fill="#ef4444" class="beacon b3" />
+
+    <!-- Exterior Architectural Ribs / Neon Accents -->
+    <path d="M 845,45 Q 815,100 812,240" fill="none" stroke="#00f0ff" stroke-width="1.2" opacity="0.8" />
+    <path d="M 890,42 L 890,240" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.4" />
+    <path d="M 940,42 L 940,240" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.3" />
+
+    <!-- ==================== CANTILEVERED STARK LANDING PAD ==================== -->
+    <!-- Structural Truss Bracing Underneath -->
+    <polygon points="670,245 810,240 810,265" fill="#0f172a" />
+    <line x1="680" y1="245" x2="805" y2="260" stroke="#38bdf8" stroke-width="1.5" opacity="0.5" />
+    <line x1="720" y1="244" x2="795" y2="262" stroke="#38bdf8" stroke-width="1.2" opacity="0.4" />
+    <line x1="760" y1="242" x2="805" y2="255" stroke="#38bdf8" stroke-width="1.2" opacity="0.4" />
+
+    <!-- Main Landing Pad Deck Surface (Elliptical Cantilever) -->
+    <ellipse cx="735" cy="238" rx="72" ry="14" fill="url(#padGrad)" stroke="#64748b" stroke-width="1.5" />
+    <!-- Stark Helipad Outer Glow Ring -->
+    <ellipse cx="735" cy="238" rx="58" ry="10" fill="none" stroke="#00f0ff" stroke-width="2" opacity="0.8" filter="url(#cyanGlow)" />
+    <!-- Stark Helipad Center Target Ring -->
+    <ellipse cx="735" cy="238" rx="30" ry="5.5" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.9" />
+    <!-- Center "A" / "S" Helipad Marking -->
+    <line x1="735" y1="233" x2="735" y2="243" stroke="#00f0ff" stroke-width="2" />
+    <line x1="718" y1="238" x2="752" y2="238" stroke="#00f0ff" stroke-width="2" />
+
+    <!-- Edge Runway LED Beacons (Blinking Sequence) -->
+    <circle cx="665" cy="238" r="2.5" fill="#00f0ff" class="beacon b1" />
+    <circle cx="682" cy="245" r="2.5" fill="#00f0ff" class="beacon b2" />
+    <circle cx="710" cy="250" r="2.5" fill="#00f0ff" class="beacon b3" />
+    <circle cx="735" cy="252" r="2.5" fill="#00f0ff" class="beacon b4" />
+    <circle cx="760" cy="250" r="2.5" fill="#00f0ff" class="beacon b1" />
+    <circle cx="788" cy="245" r="2.5" fill="#00f0ff" class="beacon b2" />
+    <circle cx="806" cy="238" r="2.5" fill="#00f0ff" class="beacon b3" />
+
+    <!-- Landing Shockwave Element (Fires at Touchdown) -->
+    <ellipse class="touchdown-shockwave" cx="735" cy="238" rx="10" ry="3" fill="none" />
+
+    <!-- ==================== ICONIC GLOWING AVENGERS "A" LOGO ==================== -->
+    <g class="avengers-logo" transform="translate(830, 75)">
+      <!-- Outer Futuristic Circle Accent -->
+      <circle cx="36" cy="36" r="32" fill="#0b1329" stroke="#00f0ff" stroke-width="3" />
+      <circle cx="36" cy="36" r="37" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="8 4" opacity="0.7" />
+      
+      <!-- The Legendary Stylized "A" with Arrow -->
+      <!-- Left leg -->
+      <path d="M 36,12 L 20,58 L 27,58 L 36,32 L 41,45 L 30,45 L 28,51 L 43,51 L 45,58 L 52,58 Z" fill="#00f0ff" />
+      <!-- Arrow crossbar extending through right -->
+      <polygon points="26,38 52,38 48,34 58,40 48,46 52,42 26,42" fill="#ffffff" />
+      <!-- Inner glowing core -->
+      <circle cx="36" cy="36" r="5" fill="#ffffff" filter="url(#cyanGlow)" />
+    </g>
+  </g>
+
+  <!-- ==================== IRON MAN IN FLIGHT & LANDING ==================== -->
+  <g class="ironman-flight-group">
+    <!-- Repulsor Exhaust Flame & Trail -->
+    <g class="exhaust-plume" transform="translate(-18, 12)">
+      <!-- Outer Flame -->
+      <polygon points="-65, -3  -4, -1  -4, 5  -65, 3" fill="url(#exhaustGrad)" />
+      <!-- Inner Core White Jet -->
+      <polygon points="-35, -1  -2, 0  -2, 3  -35, 1" fill="#ffffff" filter="url(#repulsorGlow)" />
+      <!-- Repulsor Sparkles -->
+      <circle cx="-55" cy="0" r="2" fill="#00f0ff" opacity="0.8" />
+      <circle cx="-75" cy="-2" r="1.5" fill="#f59e0b" opacity="0.7" />
+      <circle cx="-95" cy="2" r="1.2" fill="#ef4444" opacity="0.5" />
+    </g>
+
+    <!-- Iron Man Armor Vector Art (Mark 85 Colors) -->
+    <!-- Torso Crimson Armor -->
+    <path d="M 0,-8 L 12,-12 L 18,-4 L 14,16 L 2,18 L -4,8 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="0.8" />
+    <!-- Gold Chest & Shoulder Plates -->
+    <path d="M 2,-11 L 10,-11 L 12,-5 L 4,-5 Z" fill="#f59e0b" />
+    <path d="M -5,-3 L 1,-7 L 3,-2 L -3,2 Z" fill="#fbbf24" />
+    <!-- Helmet & Faceplate -->
+    <ellipse cx="6" cy="-19" rx="6.5" ry="7.5" fill="#b91c1c" />
+    <!-- Iconic Gold Faceplate -->
+    <path d="M 4,-24 L 9,-24 L 11,-18 L 8,-13 L 4,-13 L 2,-17 Z" fill="#fbbf24" stroke="#d97706" stroke-width="0.5" />
+    <!-- Glowing Cyan Eye Slits -->
+    <line x1="5.5" y1="-19" x2="8.5" y2="-19" stroke="#00f0ff" stroke-width="1.2" filter="url(#cyanGlow)" />
+    <!-- Arms & Gauntlets -->
+    <path d="M -4,0 L -12,8 L -8,11 L -2,3 Z" fill="#b91c1c" />
+    <path d="M 16,-4 L 24,4 L 21,7 L 14,1 Z" fill="#f59e0b" />
+    <!-- Palm Repulsor Glow (White Core / Cyan Flare) -->
+    <circle cx="23" cy="5" r="2" fill="#ffffff" filter="url(#cyanGlow)" />
+    <!-- Legs & Boots -->
+    <path d="M 2,18 L 0,32 L 6,33 L 8,18 Z" fill="#b91c1c" />
+    <path d="M 10,17 L 14,31 L 19,30 L 13,16 Z" fill="#f59e0b" />
+    <!-- Boot Jet Repulsors -->
+    <ellipse cx="2" cy="33" rx="2.5" ry="1.5" fill="#ffffff" filter="url(#cyanGlow)" />
+    <ellipse cx="16" cy="32" rx="2.5" ry="1.5" fill="#ffffff" filter="url(#cyanGlow)" />
+
+    <!-- Glowing Arc Reactor on Chest -->
+    <circle cx="8" cy="2" r="3" fill="#ffffff" stroke="#00f0ff" stroke-width="1.5" filter="url(#intenseCyanGlow)" />
+  </g>
+
+  <!-- ==================== STARK HUD / CYBERPUNK TERMINAL UI ==================== -->
+  <g transform="translate(35, 30)">
+    <!-- HUD Outer Tech Framing -->
+    <path d="M 0,25 L 0,0 L 25,0" fill="none" stroke="#00f0ff" stroke-width="2" />
+    <path d="M 520,0 L 545,0 L 545,25" fill="none" stroke="#00f0ff" stroke-width="2" />
+    <path d="M 0,265 L 0,290 L 25,290" fill="none" stroke="#00f0ff" stroke-width="2" />
+    <path d="M 520,290 L 545,290 L 545,265" fill="none" stroke="#00f0ff" stroke-width="2" />
+
+    <!-- Stark OS Header Tag -->
+    <rect x="25" y="-1" width="180" height="2" fill="url(#hudLineGrad)" />
+    <text x="30" y="16" font-family="'Courier New', monospace, sans-serif" font-size="10" font-weight="700" fill="#00f0ff" letter-spacing="2">
+      // STARK_OS PROTOCOL: MARK-85
+    </text>
+    <circle cx="215" cy="13" r="3.5" fill="#10b981" />
+    <text x="225" y="16" font-family="'Courier New', monospace, sans-serif" font-size="9" fill="#10b981" letter-spacing="1">
+      ONLINE
+    </text>
+
+    <!-- Holographic Scanning Grid Overlay -->
+    <line x1="20" y1="28" x2="525" y2="28" stroke="#1e293b" stroke-width="1" />
+    <g class="hud-scanner">
+      <line x1="20" y1="35" x2="525" y2="35" stroke="#00f0ff" stroke-width="1.2" opacity="0.5" stroke-dasharray="10 5 2 5" />
+    </g>
+
+    <!-- Profile Name / Hero Typography -->
+    <text x="25" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="1">
+      ARPIT BARANWAL
+    </text>
+
+    <!-- Subtitle / Title Bar -->
+    <rect x="25" y="86" width="3" height="18" fill="#00f0ff" />
+    <text x="36" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#38bdf8" letter-spacing="1.5">
+      SYSTEMS ARCHITECT &amp; BACKEND ENGINEER
+    </text>
+
+    <!-- Tech Badges Bar -->
+    <g transform="translate(25, 122)">
+      <!-- Badge 1: Python -->
+      <rect x="0" y="0" width="76" height="22" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />
+      <text x="38" y="15" font-family="'Courier New', monospace, sans-serif" font-size="10" font-weight="700" fill="#38bdf8" text-anchor="middle">PYTHON</text>
+
+      <!-- Badge 2: FastAPI -->
+      <rect x="84" y="0" width="76" height="22" rx="4" fill="#0f172a" stroke="#00f0ff" stroke-width="1" />
+      <text x="122" y="15" font-family="'Courier New', monospace, sans-serif" font-size="10" font-weight="700" fill="#00f0ff" text-anchor="middle">FASTAPI</text>
+
+      <!-- Badge 3: Microservices -->
+      <rect x="168" y="0" width="105" height="22" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1" />
+      <text x="220" y="15" font-family="'Courier New', monospace, sans-serif" font-size="10" font-weight="700" fill="#fbbf24" text-anchor="middle">MICROSERVICES</text>
+
+      <!-- Badge 4: Cloud / AWS -->
+      <rect x="281" y="0" width="80" height="22" rx="4" fill="#0f172a" stroke="#f43f5e" stroke-width="1" />
+      <text x="321" y="15" font-family="'Courier New', monospace, sans-serif" font-size="10" font-weight="700" fill="#f43f5e" text-anchor="middle">DOCKER/AWS</text>
+    </g>
+
+    <!-- Stark Diagnostics Telemetry Bars -->
+    <g transform="translate(25, 175)" font-family="'Courier New', monospace, sans-serif" font-size="9" fill="#94a3b8">
+      <!-- Arc Reactor Power Output -->
+      <text x="0" y="0" fill="#38bdf8" font-weight="700">ARC REACTOR CORE OUTPUT:</text>
+      <text x="190" y="0" fill="#00f0ff" font-weight="700">100% NOMINAL</text>
+      <!-- Progress Bar Track -->
+      <rect x="0" y="8" width="280" height="6" rx="3" fill="#0f172a" stroke="#334155" stroke-width="0.8" />
+      <rect class="power-glow" x="0" y="8" width="280" height="6" rx="3" fill="#00f0ff" />
+
+      <!-- Mission / Target Directive -->
+      <text x="0" y="36" fill="#94a3b8">MISSION DIRECTIVE:</text>
+      <text x="135" y="36" fill="#facc15" font-weight="700">BUILDING SCALABLE RESILIENT BACKENDS</text>
+
+      <!-- System Diagnostic Metrics -->
+      <text x="0" y="60" fill="#64748b">SYS_LOAD: 0.12</text>
+      <text x="100" y="60" fill="#64748b">PING: 4ms</text>
+      <text x="175" y="60" fill="#64748b">DEFENSE_MATRIX: ACTIVE</text>
+      <text x="320" y="60" fill="#00f0ff" font-weight="700">[ ALL SYSTEMS OPERATIONAL ]</text>
+    </g>
+
+    <!-- Bottom HUD Coordinate / Decorative Line -->
+    <line x1="20" y1="270" x2="350" y2="270" stroke="url(#hudLineGrad)" stroke-width="1.5" />
+    <circle cx="355" cy="270" r="2.5" fill="#00f0ff" />
+    <text x="368" y="273" font-family="'Courier New', monospace, sans-serif" font-size="9" fill="#64748b" letter-spacing="1">
+      LOC: 40.7128° N, 74.0060° W // STARK TOWER NY
+    </text>
+  </g>
+</svg>
+

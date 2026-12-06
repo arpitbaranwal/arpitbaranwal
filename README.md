@@ -9,8 +9,7 @@
 <br /><br />
 
 <p>
-  B.Tech CSE (AI &amp; ML) student building hybrid RAG architectures, low-latency retrieval systems, and clean web interfaces.<br />
-  Usually found tuning vector indices past midnight — or getting side-tracked by a passing dog.
+  CSE (AI &amp; ML) undergrad obsessed with fast retrieval, clean UI, and making complex systems feel simple.
 </p>
 
 </div>

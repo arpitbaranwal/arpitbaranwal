@@ -1,0 +1,19 @@
+[
+  {
+    "type": "normal",
+    "fileName": "profile-teal.svg",
+    "backgroundColor": "#0d1117",
+    "foregroundColor": "#c9d1d9",
+    "strongColor": "#2dd4bf",
+    "weakColor": "#64748b",
+    "radarColor": "#14b8a6",
+    "growingAnimation": true,
+    "contribColors": [
+      "#16222c",
+      "#0d4a54",
+      "#0f766e",
+      "#14b8a6",
+      "#5eead4"
+    ]
+  }
+]

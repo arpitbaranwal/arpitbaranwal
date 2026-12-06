@@ -44,7 +44,7 @@
 ## The city I built this year
 
 <div align="center">
-  <img src="profile-3d-contrib/profile-teal.svg" alt="The city I built this year — 3D contribution graph for @arpitbaranwal" width="100%" />
+  <img src="assets/contribution-city.svg" alt="The city I built this year — 3D contribution graph for @arpitbaranwal" width="100%" />
 </div>
 
 <br />
@@ -52,6 +52,8 @@
 ---
 
 <div align="center">
+  <img src="assets/pixel-dog.gif" alt="Pixel-art dog" width="60" />
+  <br /><br />
   <a href="https://valance-portfolio.vercel.app">Portfolio</a> &nbsp;&middot;&nbsp;
   <a href="https://linkedin.com/in/arpitbaranwal2255">LinkedIn</a> &nbsp;&middot;&nbsp;
   <a href="mailto:arpitbaranwal05@gmail.com">Email</a>

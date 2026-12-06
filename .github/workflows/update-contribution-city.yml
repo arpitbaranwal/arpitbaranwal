@@ -1,0 +1,45 @@
+name: Update Contribution City
+
+on:
+  schedule:
+    # Runs once daily at 18:00 UTC (23:30 IST)
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/profile-3d-teal.json"
+      - ".github/workflows/update-contribution-city.yml"
+      - "scripts/enhance_contrib_svg.js"
+
+permissions:
+  contents: write
+
+jobs:
+  update-city:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Generate 3D Contribution Graph
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: ".github/profile-3d-teal.json"
+
+      - name: Enhance and Animate Contribution SVG
+        run: |
+          node scripts/enhance_contrib_svg.js profile-3d-contrib/profile-teal.svg assets/contribution-city.svg
+          rm -rf profile-3d-contrib
+
+      - name: Commit Updated Contribution City
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contribution-city.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update enhanced contribution city"
+            git push
+          fi

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Post-processes the generated github-profile-3d-contrib SVG to apply:
- *  - Cohesive teal/cyan/slate monochrome palette for the language donut & legend
+ *  - Dark-mode-friendly pastel language colors matched by language label
  *  - Rounded dark-teal container border frame (rx="16")
  *  - Clean bottom stats bar (Contributions · Active days · Busiest day)
  *  - GitHub-safe pure-CSS animations (Skyline Rise, Peak Glow, Radar Sonar,
@@ -16,16 +16,35 @@ const path = require('path');
 
 const STYLE_ID = 'contribution-city-enhancements';
 
-const DONUT_PALETTE = [
-  '#5EEAD4',
-  '#2DD4BF',
-  '#14B8A6',
-  '#0F766E',
-  '#334155',
-  '#1E293B',
-];
+const LANGUAGE_COLORS = {
+  python: '#38BDF8',
+  typescript: '#6E8EFF',
+  svelte: '#FF7B54',
+  javascript: '#FDE047',
+  'c#': '#C084FC',
+  other: '#CBD5E1',
+};
 
 const ENHANCEMENT_CSS = `
+.fill-fg { fill: #E2E8F0; }
+.fill-strong { fill: #38F5E1; }
+.radar {
+  stroke: #22E3D0;
+  fill: #22E3D0;
+  animation: radarSonar 6s ease-in-out infinite;
+}
+.cont-top-1 { fill: rgb(14, 165, 164); }
+.cont-left-1 { fill: rgb(12, 138, 137); }
+.cont-right-1 { fill: rgb(10, 116, 115); }
+.cont-top-2 { fill: rgb(20, 212, 196); }
+.cont-left-2 { fill: rgb(17, 177, 164); }
+.cont-right-2 { fill: rgb(14, 148, 137); }
+.cont-top-3 { fill: rgb(46, 242, 223); }
+.cont-left-3 { fill: rgb(38, 202, 187); }
+.cont-right-3 { fill: rgb(32, 169, 156); }
+.cont-top-4 { fill: rgb(138, 252, 240); }
+.cont-left-4 { fill: rgb(115, 211, 201); }
+.cont-right-4 { fill: rgb(97, 176, 168); }
 .city-grid-tile {
   animation-name: gridFadeIn;
   animation-duration: 0.45s;
@@ -37,6 +56,7 @@ const ENHANCEMENT_CSS = `
   100% { opacity: 1; }
 }
 .city-bar {
+  filter: drop-shadow(0 0 4px rgba(46, 242, 223, 0.25));
   animation-name: skylineRise;
   animation-duration: 0.55s;
   animation-timing-function: ease-out;
@@ -61,25 +81,25 @@ const ENHANCEMENT_CSS = `
 @keyframes peakGlow {
   0%, 100% {
     opacity: 1;
-    filter: brightness(1);
+    filter: brightness(1.05) drop-shadow(0 0 6px rgba(138, 252, 240, 0.35));
   }
   50% {
-    opacity: 0.78;
-    filter: brightness(1.22);
+    opacity: 0.85;
+    filter: brightness(1.32) drop-shadow(0 0 12px rgba(138, 252, 240, 0.65));
   }
-}
-.radar {
-  animation: radarSonar 6s ease-in-out infinite;
 }
 @keyframes radarSonar {
   0%, 100% {
     fill-opacity: 0.45;
-    stroke-opacity: 0.85;
+    stroke-opacity: 0.9;
   }
   50% {
     fill-opacity: 0.75;
     stroke-opacity: 1;
   }
+}
+.donut-slices-glow {
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.16));
 }
 .donut-slice {
   animation-name: donutFadeIn;
@@ -99,12 +119,12 @@ const ENHANCEMENT_CSS = `
   animation: beaconHalo 3s ease-in-out infinite;
 }
 @keyframes liveBeacon {
-  0%, 100% { opacity: 0.45; }
+  0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
 }
 @keyframes beaconHalo {
-  0%, 100% { opacity: 0.1; transform: scale(0.85); }
-  50% { opacity: 0.35; transform: scale(1.45); }
+  0%, 100% { opacity: 0.15; transform: scale(0.85); }
+  50% { opacity: 0.45; transform: scale(1.5); }
 }
 @media (prefers-reduced-motion: reduce) {
   .city-grid-tile,
@@ -123,7 +143,7 @@ const ENHANCEMENT_CSS = `
     fill-opacity: 0.55 !important;
   }
   .beacon-halo {
-    opacity: 0.2 !important;
+    opacity: 0.25 !important;
   }
 }
 `.trim();
@@ -282,7 +302,14 @@ function stripEnhancements(node) {
     if (child.tag === 'rect' && hasClass(child, 'card-frame')) {
       continue;
     }
+    if (child.tag === 'defs' && child.attrs.id === 'contribution-city-defs') {
+      continue;
+    }
+    if (child.tag === 'circle' && hasClass(child, 'donut-sheen-ring')) {
+      continue;
+    }
     removeClass(child, 'donut-slice');
+    removeClass(child, 'donut-slices-glow');
     stripEnhancements(child);
     if (
       child.tag === 'g' &&
@@ -342,6 +369,129 @@ function collectBars(node, out) {
   }
 }
 
+function parseHexColor(colorStr) {
+  if (!colorStr) return null;
+  const trimmed = colorStr.trim();
+  const hexMatch = trimmed.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (hexMatch) {
+    let hex = hexMatch[1];
+    if (hex.length === 3) {
+      hex = hex.split('').map((c) => c + c).join('');
+    }
+    return [
+      parseInt(hex.slice(0, 2), 16),
+      parseInt(hex.slice(2, 4), 16),
+      parseInt(hex.slice(4, 6), 16),
+    ];
+  }
+  const rgbMatch = trimmed.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+  if (rgbMatch) {
+    return [Number(rgbMatch[1]), Number(rgbMatch[2]), Number(rgbMatch[3])];
+  }
+  return null;
+}
+
+function rgbToHsl(r, g, b) {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const l = (max + min) / 2;
+  let h = 0;
+  let s = 0;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case rn:
+        h = (gn - bn) / d + (gn < bn ? 6 : 0);
+        break;
+      case gn:
+        h = (bn - rn) / d + 2;
+        break;
+      default:
+        h = (rn - gn) / d + 4;
+        break;
+    }
+    h /= 6;
+  }
+  return [h * 360, s * 100, l * 100];
+}
+
+function hslToHex(h, s, l) {
+  const hn = ((h % 360) + 360) % 360;
+  const sn = s / 100;
+  const ln = l / 100;
+  const c = (1 - Math.abs(2 * ln - 1)) * sn;
+  const x = c * (1 - Math.abs(((hn / 60) % 2) - 1));
+  const m = ln - c / 2;
+  let rp = 0;
+  let gp = 0;
+  let bp = 0;
+  if (hn < 60) {
+    rp = c; gp = x; bp = 0;
+  } else if (hn < 120) {
+    rp = x; gp = c; bp = 0;
+  } else if (hn < 180) {
+    rp = 0; gp = c; bp = x;
+  } else if (hn < 240) {
+    rp = 0; gp = x; bp = c;
+  } else if (hn < 300) {
+    rp = x; gp = 0; bp = c;
+  } else {
+    rp = c; gp = 0; bp = x;
+  }
+  const toHex = (v) => Math.round((v + m) * 255).toString(16).padStart(2, '0').toUpperCase();
+  return `#${toHex(rp)}${toHex(gp)}${toHex(bp)}`;
+}
+
+/**
+ * Converts an arbitrary GitHub language hex/rgb color into a bright, shiny,
+ * dark-mode-friendly color preserving its hue (S 85-100%, L 64-74%).
+ */
+function toPastelColor(rawColor) {
+  const rgb = parseHexColor(rawColor);
+  if (!rgb) return '#CBD5E1';
+  const [h, s, l] = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+  if (s < 8) {
+    return '#CBD5E1';
+  }
+  const clampedS = Math.min(100, Math.max(85, s));
+  const clampedL = Math.min(74, Math.max(64, l));
+  return hslToHex(h, clampedS, clampedL);
+}
+
+function extractFillColor(node) {
+  if (typeof node.attrs?.style === 'string') {
+    const m = node.attrs.style.match(/fill\s*:\s*([^;]+)/i);
+    if (m) return m[1].trim();
+  }
+  if (typeof node.attrs?.fill === 'string') {
+    return node.attrs.fill.trim();
+  }
+  return '';
+}
+
+function getCanvasBgColor(svgRoot) {
+  for (const child of svgRoot.children) {
+    if (child.type === 'element' && child.tag === 'style') {
+      const css = getTextContent(child);
+      const m = css.match(/\.fill-bg\s*\{\s*fill\s*:\s*([^;}\s]+)/i);
+      if (m) return m[1].trim();
+    }
+  }
+  return '#0D1117';
+}
+
+function resolveLanguageColor(label, fallbackFill) {
+  const key = (label || '').trim().toLowerCase();
+  if (key && Object.prototype.hasOwnProperty.call(LANGUAGE_COLORS, key)) {
+    return LANGUAGE_COLORS[key];
+  }
+  return toPastelColor(fallbackFill);
+}
+
 function enhanceDonutChart(svgRoot) {
   // Pie container in github-profile-3d-contrib is at translate(40, 520)
   const pieGroup = svgRoot.children.find(
@@ -352,31 +502,106 @@ function enhanceDonutChart(svgRoot) {
   );
   if (!pieGroup) return;
 
+  const canvasBg = getCanvasBgColor(svgRoot);
   const subGroups = pieGroup.children.filter((c) => c.type === 'element' && c.tag === 'g');
   const legendGroup = subGroups[0];
   const slicesGroup = subGroups[1];
 
-  if (legendGroup) {
-    const rects = legendGroup.children.filter((c) => c.type === 'element' && c.tag === 'rect');
-    rects.forEach((rect, idx) => {
-      const color = DONUT_PALETTE[idx % DONUT_PALETTE.length];
-      rect.attrs.fill = color;
-      rect.attrs.rx = '3';
-      const delay = (idx * 0.09).toFixed(2);
-      addClass(rect, 'donut-slice');
-      rect.attrs.style = `animation-delay: ${delay}s;`;
-    });
-  }
+  const legendTexts = legendGroup
+    ? legendGroup.children.filter((c) => c.type === 'element' && c.tag === 'text')
+    : [];
+  const legendRects = legendGroup
+    ? legendGroup.children.filter((c) => c.type === 'element' && c.tag === 'rect')
+    : [];
+  const slicePaths = slicesGroup
+    ? slicesGroup.children.filter((c) => c.type === 'element' && c.tag === 'path')
+    : [];
+
+  const legendLabels = legendTexts.map((t) => getTextContent(t).trim());
+  const resolvedByLabel = new Map();
 
   if (slicesGroup) {
+    addClass(slicesGroup, 'donut-slices-glow');
     const paths = slicesGroup.children.filter((c) => c.type === 'element' && c.tag === 'path');
     paths.forEach((p, idx) => {
-      const color = DONUT_PALETTE[idx % DONUT_PALETTE.length];
+      const color = resolveSliceColor(p, idx, legendLabels, legendRects, resolvedByLabel);
       const delay = (idx * 0.09).toFixed(2);
+      delete p.attrs.style;
+      delete p.attrs.stroke;
+      delete p.attrs['stroke-linejoin'];
+      removeClass(p, 'stroke-bg');
       addClass(p, 'donut-slice');
+      p.attrs.stroke = canvasBg;
+      p.attrs['stroke-width'] = '1.5';
+      p.attrs['stroke-linejoin'] = 'round';
       p.attrs.style = `fill: ${color}; animation-delay: ${delay}s;`;
     });
+
+    // Subtle glossy glass highlight rims on the donut
+    slicesGroup.children.push(
+      {
+        type: 'element',
+        tag: 'circle',
+        attrs: {
+          class: 'donut-sheen-ring donut-slice',
+          cx: '0',
+          cy: '0',
+          r: '115.5',
+          fill: 'none',
+          stroke: 'url(#donutSheen)',
+          'stroke-width': '1.6',
+          style: 'animation-delay: 0.45s;',
+        },
+        children: [],
+      },
+      {
+        type: 'element',
+        tag: 'circle',
+        attrs: {
+          class: 'donut-sheen-ring donut-slice',
+          cx: '0',
+          cy: '0',
+          r: '65.8',
+          fill: 'none',
+          stroke: 'url(#donutSheen)',
+          'stroke-width': '1.2',
+          style: 'animation-delay: 0.45s;',
+        },
+        children: [],
+      }
+    );
   }
+
+  // Recolor legend squares using the exact same label-matched color
+  legendRects.forEach((rect, idx) => {
+    const label = legendLabels[idx] || '';
+    const key = label.toLowerCase();
+    const color = resolvedByLabel.has(key)
+      ? resolvedByLabel.get(key)
+      : resolveLanguageColor(label, extractFillColor(rect));
+    removeClass(rect, 'stroke-bg');
+    rect.attrs.fill = color;
+    rect.attrs.rx = '3';
+    rect.attrs.stroke = 'rgba(255,255,255,0.28)';
+    rect.attrs['stroke-width'] = '0.75';
+    const delay = (idx * 0.09).toFixed(2);
+    delete rect.attrs.style;
+    addClass(rect, 'donut-slice');
+    rect.attrs.style = `animation-delay: ${delay}s;`;
+  });
+}
+
+function resolveSliceColor(p, idx, legendLabels, legendRects, resolvedByLabel) {
+  const titleNode = p.children.find((c) => c.type === 'element' && c.tag === 'title');
+  const titleText = titleNode ? getTextContent(titleNode).trim() : '';
+  const langFromTitle = titleText.replace(/\s+\d+$/, '').trim();
+  const label = langFromTitle || legendLabels[idx] || '';
+  const originalFill = extractFillColor(p) || (legendRects[idx] ? extractFillColor(legendRects[idx]) : '');
+  const color = resolveLanguageColor(label, originalFill);
+  if (label) {
+    resolvedByLabel.set(label.toLowerCase(), color);
+  }
+  return color;
 }
 
 function buildFooterGroup(totalContributions, activeDays, busiestDay, periodText) {
@@ -530,11 +755,28 @@ function enhanceContributionSvg(svgContent) {
     attrs: { id: STYLE_ID },
     children: [{ type: 'text', text: `\n${ENHANCEMENT_CSS}\n` }],
   };
+  const defsNode = {
+    type: 'element',
+    tag: 'defs',
+    attrs: { id: 'contribution-city-defs' },
+    children: [
+      {
+        type: 'element',
+        tag: 'linearGradient',
+        attrs: { id: 'donutSheen', x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
+        children: [
+          { type: 'element', tag: 'stop', attrs: { offset: '0%', 'stop-color': '#FFFFFF', 'stop-opacity': '0.42' }, children: [] },
+          { type: 'element', tag: 'stop', attrs: { offset: '45%', 'stop-color': '#FFFFFF', 'stop-opacity': '0.06' }, children: [] },
+          { type: 'element', tag: 'stop', attrs: { offset: '100%', 'stop-color': '#5EEAD4', 'stop-opacity': '0.25' }, children: [] },
+        ],
+      },
+    ],
+  };
   const firstStyleIdx = svgRoot.children.findIndex((n) => n.type === 'element' && n.tag === 'style');
   if (firstStyleIdx !== -1) {
-    svgRoot.children.splice(firstStyleIdx + 1, 0, styleNode);
+    svgRoot.children.splice(firstStyleIdx + 1, 0, styleNode, defsNode);
   } else {
-    svgRoot.children.unshift(styleNode);
+    svgRoot.children.unshift(styleNode, defsNode);
   }
 
   // Round the dark background rect cleanly inside the 1.5px frame

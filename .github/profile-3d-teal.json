@@ -3,17 +3,17 @@
     "type": "normal",
     "fileName": "profile-teal.svg",
     "backgroundColor": "#0d1117",
-    "foregroundColor": "#c9d1d9",
-    "strongColor": "#2dd4bf",
+    "foregroundColor": "#e2e8f0",
+    "strongColor": "#38f5e1",
     "weakColor": "#64748b",
-    "radarColor": "#14b8a6",
+    "radarColor": "#22e3d0",
     "growingAnimation": false,
     "contribColors": [
       "#16222c",
-      "#0d4a54",
-      "#0f766e",
-      "#14b8a6",
-      "#5eead4"
+      "#0ea5a4",
+      "#14d4c4",
+      "#2ef2df",
+      "#8afcf0"
     ]
   }
 ]
